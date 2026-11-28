@@ -21,12 +21,13 @@ def is_valid_url(url):
     parsed = urlparse(url)
     return parsed.scheme in ("http", "https") and bool(parsed.netloc)
 
+app = Flask(__name__, template_folder="template")
+    
 
 @app.route("/")
 def home():
      return render_template("index.html")
-app = Flask(__name__, template_folder="template")
-    
+
 
 
 @app.route("/analyze", methods=["POST"])
