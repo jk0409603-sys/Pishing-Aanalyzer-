@@ -1,47 +1,162 @@
+
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">  
-<head>
+<html lang="en">
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PishingGuard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel=""preconnection"" href="https://fonts.googleapis.com">
-    <link rel="preconnection" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pishing Guard | Browse with Confidence</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+  </head>
 
-</head>
-    <body>
-        <canvas id="scene" aria-hidden="true"></canvas>
-        <button class="btn" id="themebtn" aria-label="Switch light or dark mode">Switch Theme</button>
-    </body>
+  <body>
 
- <section class="screen active" id="welcome">
-  <div class=""brand styl=""position:absolute;top:22px>PishingGuard</div>
-  <h1>Welcome to PishingGuard</h1>
-  <p>Protecting you from phishing attacks</p>
- <button class="btn fill" id="startBtn">Get Started</button>
- </section>
+  </body>
+  <main class="welcome-page>
+    <header class="navbar">
+      <a href="#" class="logo">PishingGuard</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#signin" class="signlink-link">Sign In</a>
+      </nav>
+    </header>
 
- <section class="screen" id="gate">
-    <div class="gate-wrap">
-        <div class="char" id="charA" aria-hidden="true"></div>
-            <div class="card">
-                <div calss="gate-note hidden" id="gateNote">You have 3-free checks.Login or Sign Up to keep going</div>
-            </div>
-            <div class="tabs"><button id="tabLogin" class="on" >Log in</button><button id="tabSignup">Sign Up</button></div>
-
-            <h2 id="gTitle">Welcome Back!</h2>
-            <p class="sub" id="gSub">Log in to continue</p>
-            <form id="authForm">
-                <div id="nameRow" class="hidden">
-                    <label for="mn">Name</label>
-                    <input type="text" id="mn" autocomplete="name" placeholder="Enter your name" required>
-                </div>
-            </form>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Your Digital Security Companion</p>
+      <h1>
+        Stay Alert. Stay Safe.
+        <span> Browse safe.</span>
+      </h1>
+      <p class="hero-description">
+        Check suspicious URLs and understand potential
+        phishing risks before you visit a website.
+      </p>
+      <button id="enter-button" class="primary-button">
+        Enter Pishing Guard
+      </button>
     </div>
- </section>
+
+            <!-- 3D Character will be added here -->
+            <div class="character-container" id="character-container">
+                <div id="character">
+                    <!-- Three.js character goes here -->
+                </div>
+            </div>
+
+  </section>
+
+  <footer class="welcome-footer">
+    <p>Stay Aware. Stay Safe.</p>
+  </footer>
+</main>
+
+<!-- Sign In Page -->
+    <section class="auth-page" id="signin">
+
+        <div class="auth-character" id="auth-character">
+            <!-- Character will follow the mouse -->
+        </div>
+
+        <div class="auth-container">
+
+            <h2>Welcome Back</h2>
+
+            <p>Sign in to continue to PhishGuard.</p>
+
+            <form id="signin-form">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="#signup">Sign Up</a>
+            </p>
+
+        </div>
+
+    </section>
 
 
+    <!-- Sign Up Page -->
+    <section class="auth-page" id="signup">
+
+        <div class="auth-container">
+
+            <h2>Create Account</h2>
+
+            <p>Join PhishGuard and browse more confidently.</p>
+
+            <form id="signup-form">
+
+                <label for="signup-name">Full Name</label>
+                <input
+                    type="text"
+                    id="signup-name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="signup-email">Email Address</label>
+                <input
+                    type="email"
+                    id="signup-email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="signup-password">Create Password</label>
+                <input
+                    type="password"
+                    id="signup-password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="#signin">Sign In</a>
+            </p>
+
+        </div>
+
+    </section>
 
 
+    <!-- Dashboard will be added in the next step -->
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
 </html>
