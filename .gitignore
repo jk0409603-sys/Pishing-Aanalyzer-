@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Compiled files
+*.exe
+
+# Local database
+*.db
+
+# Generated output
+output/
+
+# Temporary editor files
+tempCodeRunnerFile.*
+tempCoderunner.*
+
+# Secrets
+.env
+file.env
