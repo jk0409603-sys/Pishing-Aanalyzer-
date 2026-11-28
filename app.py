@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from flask import Flask, render_template
 from urllib.parse import urlparse
 import subprocess
 import json
@@ -23,7 +24,9 @@ def is_valid_url(url):
 
 @app.route("/")
 def home():
-    return "Hello, PhishGuard!"
+     return render_template("index.html")
+app = Flask(__name__, template_folder="template")
+    
 
 
 @app.route("/analyze", methods=["POST"])
