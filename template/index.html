@@ -1,162 +1,236 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pishing Guard | Browse with Confidence</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
-  </head>
 
-  <body>
+    <title>PhishGuard | Browse with Confidence</title>
 
-  </body>
-  <main class="welcome-page>
-    <header class="navbar">
-      <a href="#" class="logo">PishingGuard</a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#signin" class="signlink-link">Sign In</a>
-      </nav>
-    </header>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
 
-  <section class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">Your Digital Security Companion</p>
-      <h1>
-        Stay Alert. Stay Safe.
-        <span> Browse safe.</span>
-      </h1>
-      <p class="hero-description">
-        Check suspicious URLs and understand potential
-        phishing risks before you visit a website.
-      </p>
-      <button id="enter-button" class="primary-button">
-        Enter Pishing Guard
-      </button>
-    </div>
+<body>
 
-            <!-- 3D Character will be added here -->
-            <div class="character-container" id="character-container">
-                <div id="character">
-                    <!-- Three.js character goes here -->
+    <!-- ===== Welcome Page ===== -->
+
+    <main class="welcome-page" id="welcome-page">
+
+        <header class="navbar">
+            <a href="#" class="logo">PhishGuard</a>
+
+            <nav>
+                <a href="#about">About</a>
+                <a href="#" id="nav-signin">Sign In</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="eyebrow">YOUR DIGITAL SECURITY COMPANION</p>
+
+                <h1>
+                    Stay Alert.
+                    <span>Browse Safe.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Check suspicious URLs and understand potential
+                    phishing risks before you visit a website.
+                </p>
+
+                <button type="button" class="primary-button" id="enter-button">
+    Enter PhishGuard
+</button>
+            </div>
+
+            <div class="character-container">
+                <div class="character-glow">
+
+                    <div class="character" id="welcome-character">
+                        <div class="character-face">
+                            <div class="character-eyes">
+                                <span class="eye">
+                                    <span class="pupil"></span>
+                                </span>
+
+                                <span class="eye">
+                                    <span class="pupil"></span>
+                                </span>
+                            </div>
+
+                            <div class="character-mouth"></div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
-  </section>
+        </section>
 
-  <footer class="welcome-footer">
-    <p>Stay Aware. Stay Safe.</p>
-  </footer>
-</main>
+        <footer class="welcome-footer">
+            Stay aware. Stay protected.
+        </footer>
 
-<!-- Sign In Page -->
-    <section class="auth-page" id="signin">
+    </main>
 
-        <div class="auth-character" id="auth-character">
-            <!-- Character will follow the mouse -->
-        </div>
 
-        <div class="auth-container">
+    <!-- ===== Login & Sign Up Page ===== -->
 
-            <h2>Welcome Back</h2>
+    <section class="auth-page hidden" id="auth-page">
 
-            <p>Sign in to continue to PhishGuard.</p>
+        <header class="auth-navbar">
+            <a href="#" class="logo" id="back-home">PhishGuard</a>
+            <span>Secure Access</span>
+        </header>
 
-            <form id="signin-form">
+        <div class="auth-content">
 
-                <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                >
+            <!-- Character -->
 
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    required
-                >
+            <div class="auth-character">
 
-                <button type="submit" class="primary-button">
-                    Sign In
-                </button>
+                <div class="character-glow">
 
-            </form>
+                    <div class="character" id="auth-character">
+                        <div class="character-face">
 
-            <p>
-                Don't have an account?
-                <a href="#signup">Sign Up</a>
-            </p>
+                            <div class="character-eyes">
+                                <span class="eye">
+                                    <span class="pupil"></span>
+                                </span>
+
+                                <span class="eye">
+                                    <span class="pupil"></span>
+                                </span>
+                            </div>
+
+                            <div class="character-mouth"></div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="character-message">
+                    Your security companion
+                </p>
+
+            </div>
+
+
+            <!-- Authentication Card -->
+
+            <div class="auth-container">
+
+                <!-- Sign In -->
+
+                <div class="auth-form" id="signin">
+
+                    <h2>Welcome Back</h2>
+
+                    <p class="auth-description">
+                        Sign in to continue to PhishGuard.
+                    </p>
+
+                    <form id="signin-form">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button type="submit" class="primary-button">
+                            Sign In
+                        </button>
+
+                    </form>
+
+                    <p class="auth-switch">
+                        Don't have an account?
+                        <a href="#" id="show-signup">Sign Up</a>
+                    </p>
+
+                </div>
+
+
+                <!-- Sign Up -->
+
+                <div class="auth-form hidden" id="signup">
+
+                    <h2>Create Account</h2>
+
+                    <p class="auth-description">
+                        Join PhishGuard and browse more confidently.
+                    </p>
+
+                    <form id="signup-form">
+
+                        <label for="signup-name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="signup-name"
+                            name="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                        <label for="signup-email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="signup-email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                        <label for="signup-password">Password</label>
+
+                        <input
+                            type="password"
+                            id="signup-password"
+                            name="password"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                        <button type="submit" class="primary-button">
+                            Create Account
+                        </button>
+
+                    </form>
+
+                    <p class="auth-switch">
+                        Already have an account?
+                        <a href="#" id="show-signin">Sign In</a>
+                    </p>
+
+                </div>
+
+            </div>
 
         </div>
 
     </section>
-
-
-    <!-- Sign Up Page -->
-    <section class="auth-page" id="signup">
-
-        <div class="auth-container">
-
-            <h2>Create Account</h2>
-
-            <p>Join PhishGuard and browse more confidently.</p>
-
-            <form id="signup-form">
-
-                <label for="signup-name">Full Name</label>
-                <input
-                    type="text"
-                    id="signup-name"
-                    name="name"
-                    placeholder="Enter your name"
-                    required
-                >
-
-                <label for="signup-email">Email Address</label>
-                <input
-                    type="email"
-                    id="signup-email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                >
-
-                <label for="signup-password">Create Password</label>
-                <input
-                    type="password"
-                    id="signup-password"
-                    name="password"
-                    placeholder="Create a password"
-                    required
-                >
-
-                <button type="submit" class="primary-button">
-                    Create Account
-                </button>
-
-            </form>
-
-            <p>
-                Already have an account?
-                <a href="#signin">Sign In</a>
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- Dashboard will be added in the next step -->
-
-
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
+ <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
