@@ -1,11 +1,15 @@
 
 from flask import Flask, request, jsonify, render_template, session
 from urllib.parse import urlparse
+from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
 import subprocess
 import json
 import os
 import sqlite3
+
+BASE_DIR = Path(__file__).resolve().parent
+ANALYZER_PATH = BASE_DIR / "analyzer.exe"
 
 from database import (
     init_db,
@@ -194,12 +198,13 @@ def analyze():
 
     try:
         result = subprocess.run(
-            ["analyzer.exe", url],
-            capture_output=True,
-            text=True,
-            stdin=subprocess.DEVNULL,
-            timeout=10
-        )
+    [str(ANALYZER_PATH), url],
+    capture_output=True,
+    text=True,
+    stdin=subprocess.DEVNULL,
+    timeout=10,
+    cwd=str(BASE_DIR)
+)
 
         if result.returncode != 0:
             return jsonify({

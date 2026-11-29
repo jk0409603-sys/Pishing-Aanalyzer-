@@ -28,9 +28,9 @@ string buildJSON(URLFEATURES f, vector<string> indicators, string risk)  //creat
     json += "    \"hasSpecialChars\": " + string(f.hasSpecialchar ? "true" : "false") + "\n";
     json += "  },\n";
     json += "  \"indicators\": [";         // Add the indicators to the JSON string
-    for (int i = 0; i < indicators.size(); i++) {
+    for (vector<string>::size_type i = 0; i < indicators.size(); i++) {
         json += "\"" + indicators[i] + "\"";
-        if (i != indicators.size() - 1) json += ", ";
+      if (i + 1 < indicators.size()) json += ", ";
     }
     json += "]\n";
     json += "}";

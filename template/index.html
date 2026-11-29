@@ -230,6 +230,93 @@
 
         </div>
 
+
+<!-- ===== PhishGuard Dashboard ===== -->
+
+<section id="dashboard" class="dashboard hidden">
+
+    <header class="dashboard-header">
+        <div>
+            <p class="eyebrow">PHISHGUARD SECURITY CENTER</p>
+            <h1>Your Dashboard</h1>
+            <p id="dashboard-welcome">Welcome!</p>
+        </div>
+
+        <button type="button" id="dashboard-logout">
+            Log Out
+        </button>
+    </header>
+
+    <!-- URL Analyzer -->
+
+    <div class="dashboard-card">
+        <h2>Analyze a URL</h2>
+
+        <p>
+            Check a URL for common phishing indicators.
+        </p>
+
+        <form id="analyze-form">
+
+            <label for="url-input">Website URL</label>
+
+            <input
+                type="url"
+                id="url-input"
+                name="url"
+                placeholder="https://example.com"
+                required
+            >
+
+            <button type="submit" id="analyze-button">
+                Analyze URL
+            </button>
+
+        </form>
+
+        <p id="analyze-message" role="status"></p>
+    </div>
+
+    <!-- Analysis Result -->
+
+    <div id="analysis-result" class="dashboard-card hidden">
+
+        <h2>Analysis Result</h2>
+
+        <p>
+            Risk Assessment:
+            <strong id="result-risk"></strong>
+        </p>
+
+        <p>
+            URL:
+            <span id="result-url"></span>
+        </p>
+
+        <h3>Detected Indicators</h3>
+
+        <ul id="result-indicators"></ul>
+
+        <h3>URL Features</h3>
+
+        <ul id="result-features"></ul>
+
+    </div>
+
+    <!-- Analysis History -->
+
+    <div class="dashboard-card">
+        <h2>Recent Analysis</h2>
+
+        <button type="button" id="refresh-history">
+            Refresh History
+        </button>
+
+        <ul id="analysis-history"></ul>
+    </div>
+
+</section>
+
     </section>
  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

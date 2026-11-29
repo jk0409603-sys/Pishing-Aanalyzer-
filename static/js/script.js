@@ -132,6 +132,7 @@ signupHTMLForm?.addEventListener("submit", async function(event) {
         'button[type="submit"]'
     );
 
+
     if (submitButton) {
         submitButton.disabled = true;
         submitButton.textContent = "Creating Account...";
@@ -156,7 +157,7 @@ signupHTMLForm?.addEventListener("submit", async function(event) {
     } finally {
         if (submitButton) {
             submitButton.disabled = false;
-            submitButton.textContent = "Sign Up";
+            submitButton.textContent = "Create Account";
         }
     }
 });
@@ -210,40 +211,25 @@ signinHTMLForm?.addEventListener("submit", async function(event) {
 
 /* ===== Logged-In User Area ===== */
 
+
+/* ===== Show Dashboard After Login ===== */
+
 function showUserArea(user) {
-    let userArea = document.getElementById("user-area");
+    const authContent = document.querySelector(".auth-content");
+    const dashboard = document.getElementById("dashboard");
 
-    if (!userArea) {
-        userArea = document.createElement("section");
-        userArea.id = "user-area";
-        userArea.style.marginTop = "25px";
-        userArea.style.textAlign = "center";
+    authContent.classList.add("hidden");
+    dashboard.classList.remove("hidden");
 
-        authPage.appendChild(userArea);
-    }
+    document.getElementById("dashboard-welcome").textContent =
+        `Welcome, ${user.name}!`;
 
-    userArea.replaceChildren();
-
-    const heading = document.createElement("h2");
-    heading.textContent = `Welcome, ${user.name}!`;
-
-    const message = document.createElement("p");
-    message.textContent =
-        "You are now signed in to PhishGuard.";
-
-    const logoutButton = document.createElement("button");
-    logoutButton.type = "button";
-    logoutButton.textContent = "Log Out";
-
-    logoutButton.addEventListener("click", logoutUser);
-
-    userArea.appendChild(heading);
-    userArea.appendChild(message);
-    userArea.appendChild(logoutButton);
-
-    signinForm.classList.add("hidden");
-    signupForm.classList.add("hidden");
+    loadAnalysisHistory();
 }
+
+
+
+/* ===== Logout ===== */
 
 
 /* ===== Logout ===== */
@@ -260,19 +246,21 @@ async function logoutUser() {
             throw new Error(result.message || "Logout failed.");
         }
 
-        const userArea = document.getElementById("user-area");
+        document.getElementById("dashboard")
+            .classList.add("hidden");
 
-        userArea?.remove();
+        document.querySelector(".auth-content")
+            .classList.remove("hidden");
 
         signinForm.classList.remove("hidden");
         signupForm.classList.add("hidden");
 
-        signinHTMLForm?.reset();
-        signupHTMLForm?.reset();
+        signinHTMLForm.reset();
+        signupHTMLForm.reset();
 
         showMessage(
             signinHTMLForm,
-            result.message || "Logged out successfully.",
+            "Logged out successfully.",
             true
         );
 
@@ -280,6 +268,13 @@ async function logoutUser() {
         alert(error.message);
     }
 }
+
+
+/* ===== Dashboard Logout Button ===== */
+
+document.getElementById("dashboard-logout")
+    ?.addEventListener("click", logoutUser);
+
 
 
 /* ==================================================
@@ -331,3 +326,4 @@ passwordFields.forEach(function(field) {
         character?.classList.remove("looking-away");
     });
 });
+
